@@ -41,6 +41,9 @@ const calendarRoutes = require("./src/routes/calenderRoutes.js");
 const savedFilterRoutes = require("./src/routes/savedFilterRoutes.js");
 const dashboardRoutes = require("./src/routes/dashboardRoutes.js");
 const aiRoutes = require("./src/ai/routes/ai.routes");
+const justdialWebhookRoutes = require(
+  "./src/routes/justdialWebhookRoutes"
+);
 const isProduction = process.env.NODE_ENV === "production";
 
 if (isProduction) {
@@ -125,7 +128,10 @@ orgRouter.use("/:organizationId/notifications", notificationRoutes);
 orgRouter.use("/:organizationId/calendar", calendarRoutes);
 orgRouter.use("/:organizationId/filters", savedFilterRoutes);
 orgRouter.use("/:organizationId/dashboard", dashboardRoutes);
-
+app.use(
+  "/api/integrations/justdial",
+  justdialWebhookRoutes
+);
 app.use("/api/org", orgRouter);
 app.use("/api/auth", authRoutes);
 app.use("/auth", authRoutes);
@@ -525,4 +531,8 @@ const startServer = async () => {
   });
 };
 
+console.log("Justdial Configuration:", {
+  tokenConfigured: !!process.env.JUSTDIAL_WEBHOOK_TOKEN,
+  organizationConfigured: !!process.env.JUSTDIAL_ORGANIZATION_ID
+});
 startServer();

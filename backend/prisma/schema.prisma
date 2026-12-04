@@ -72,10 +72,12 @@ model Lead {
   assignedUserId  String?
   source          String?
   linkedinId      String?
+  externalLeadId  String?
   dealValue       Float    @default(0)
   organizationId  String   @default("orgA")
   assignedUserRel User?    @relation(fields: [assignedUserId], references: [id])
 
+  @@unique([organizationId, source, externalLeadId])
   @@index([organizationId])
 }
 
