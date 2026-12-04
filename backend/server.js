@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 
-console.log(process.env.DATABASE_URL);
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 const { categories, companyBranding, mockEmails } = require("./src/config/staticData");
@@ -44,6 +44,7 @@ const aiRoutes = require("./src/ai/routes/ai.routes");
 const justdialWebhookRoutes = require(
   "./src/routes/justdialWebhookRoutes"
 );
+const indiamartWebhookRoutes = require("./src/routes/indiamartWebhookRoutes");
 const isProduction = process.env.NODE_ENV === "production";
 
 if (isProduction) {
@@ -67,7 +68,15 @@ app.use(cors({
 }));
 app.use(bodyParser.json());
 app.use((req, res, next) => {
-  console.log(req.method, req.originalUrl);
+  const isIndiamartWebhook = req.path.startsWith(
+    "/api/integrations/indiamart/"
+  );
+
+  const loggedUrl = isIndiamartWebhook
+    ? "/api/integrations/indiamart/[REDACTED]"
+    : req.originalUrl;
+
+  console.log(req.method, loggedUrl);
   next();
 });
 app.use(cookieParser());
@@ -131,6 +140,10 @@ orgRouter.use("/:organizationId/dashboard", dashboardRoutes);
 app.use(
   "/api/integrations/justdial",
   justdialWebhookRoutes
+);
+app.use(
+  "/api/integrations/indiamart",
+  indiamartWebhookRoutes
 );
 app.use("/api/org", orgRouter);
 app.use("/api/auth", authRoutes);
