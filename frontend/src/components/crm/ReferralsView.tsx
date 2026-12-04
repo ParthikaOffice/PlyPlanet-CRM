@@ -1,0 +1,357 @@
+import React, { useState } from "react";
+import CustomDropdown from "./CustomDropdown";
+import { Check, ChevronRight, Plus, Loader2 } from 'lucide-react';
+import ReferralPipelineBoard from "./referrals/ReferralPipelineBoard";
+import ReferralDetailsDrawer from "./referrals/ReferralDetailsDrawer";
+import AddStageModal from "./referrals/AddStageModal";
+interface ReferralsViewProps {
+
+  referrals:any[];
+
+  opportunities:any[];
+
+  referralPipelines:any[];
+
+  user:any;
+
+  showReferralModal:boolean;
+
+  setShowReferralModal:(val:boolean)=>void;
+
+  referralForm:any;
+
+  setReferralForm:(form:any)=>void;
+
+  onSubmitReferral:(form:any)=>void;
+
+  onApproveReward:(id:string)=>void;
+  onPayReward:(id:string)=>void;
+
+  onDeleteReferral:(id:string)=>void;
+
+  onMoveReferral:(
+
+      id:string,
+
+      stageId:string
+
+  )=>void;
+
+  onAddReferralStage:(
+
+      stage:any
+
+  )=>void;
+
+  onDeleteReferralStage:(
+
+      id:string
+
+  )=>void;
+
+  onReorderStage?: (
+      stageId: string,
+      direction: 'left' | 'right'
+  ) => void;
+
+  dashboard: any;
+
+}
+
+export default function ReferralsView({
+
+    referrals,
+
+    opportunities,
+
+    referralPipelines,
+
+    user,
+
+    showReferralModal,
+
+    setShowReferralModal,
+
+    referralForm,
+
+    setReferralForm,
+
+    onSubmitReferral,
+
+    onApproveReward,
+    onPayReward,
+
+    onDeleteReferral,
+
+    onMoveReferral,
+
+    onAddReferralStage,
+
+    onDeleteReferralStage,
+
+    onReorderStage,
+
+    dashboard
+
+}: ReferralsViewProps) {
+  const [submitLoading, setSubmitLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitLoading(true);
+    try {
+      await onSubmitReferral(referralForm);
+    } finally {
+      setSubmitLoading(false);
+    }
+  };
+
+  const [selectedReferral, setSelectedReferral] = useState<any>(null);
+
+const [showStageModal, setShowStageModal] = useState(false);
+
+  const wonOpportunities = (opportunities ?? []).filter((o: any) => {
+    const stageIdStr = String(o.stageId || '').toLowerCase();
+    const stageStr = String(o.stage || '').toLowerCase();
+    const statusStr = String(o.status || '').toLowerCase();
+    return (
+      stageIdStr === 'p_6' ||
+      stageIdStr.includes('won') ||
+      stageStr.includes('won') ||
+      statusStr.includes('won')
+    );
+  });
+
+  return (
+    <div className="space-y-6 text-xs text-slate-800 dark:text-slate-200">
+      
+    
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 shrink-0">
+        
+        <div className="bg-card rounded-2xl p-5 border border-border-crm shadow-xs">
+          <p className="text-xs font-bold text-txt-secondary uppercase tracking-wide">Total Retentions</p>
+          <h3 className="text-2xl font-extrabold text-txt-primary mt-1">
+        {dashboard?.totalReferrals ?? 0}
+          </h3>
+        </div>
+
+        <div className="bg-card rounded-2xl p-5 border border-border-crm shadow-xs">
+          <p className="text-xs font-bold text-txt-secondary uppercase tracking-wide">Total Incentives Paid</p>
+          <h3 className="text-2xl font-extrabold text-success mt-1">
+      ₹{dashboard?.totalRewardsPaid ?? 0}
+          </h3>
+        </div>
+
+        <div className="bg-card rounded-2xl p-5 border border-border-crm shadow-xs">
+          <p className="text-xs font-bold text-txt-secondary uppercase tracking-wide">Qualified Leads</p>
+          <h3 className="text-2xl font-extrabold text-warning mt-1">
+         {
+dashboard?.qualifiedLeads ?? 0
+}
+          </h3>
+        </div>
+
+        {/* <div className="bg-card rounded-2xl p-5 border border-border-crm shadow-xs">
+          <p className="text-xs font-bold text-txt-secondary uppercase tracking-wide">Conversions</p>
+          <h3 className="text-2xl font-extrabold text-primary mt-1">
+          {dashboard?.conversions ?? 0}
+          </h3>
+        </div> */}
+
+      </div>
+
+  
+   
+
+      {/* Referrals table list */}
+     
+   <ReferralPipelineBoard
+
+    referrals={referrals}
+
+    stages={referralPipelines}
+
+    onMoveReferral={onMoveReferral}
+
+    onDeleteStage={onDeleteReferralStage}
+
+    onReorderStage={onReorderStage}
+
+    onAddStage={() => setShowStageModal(true)}
+
+    onOpenReferral={setSelectedReferral}
+
+/>
+     <ReferralDetailsDrawer
+
+    referral={selectedReferral}
+
+    open={!!selectedReferral}
+
+    onClose={() => setSelectedReferral(null)}
+
+    onApproveReward={onApproveReward}
+    onPayReward={onPayReward}
+
+    onDeleteReferral={onDeleteReferral}
+
+/>
+
+<AddStageModal
+
+    open={showStageModal}
+
+    onClose={() => setShowStageModal(false)}
+
+    onCreate={onAddReferralStage}
+
+/>
+
+
+      {/* Submit Referral Modal */}
+      {showReferralModal && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-card border border-border-crm rounded-2xl shadow-2xl p-6 max-w-sm w-full text-txt-primary">
+            <h4 className="font-bold text-sm tracking-tight mb-4">Submit Customer Referral</h4>
+            <form onSubmit={handleSubmit} className="space-y-3 text-xs">
+              <div>
+                <label className="block text-slate-400 font-semibold mb-1">Referrer Name (Won Customer)</label>
+                <CustomDropdown
+                  value={referralForm.referrerName}
+                  onChange={(selectedVal: string) => {
+                    const oppObj = wonOpportunities.find(o => (o.customerName || o.name || o.contactName) === selectedVal);
+                    const cName = oppObj ? (oppObj.customerName || oppObj.name || oppObj.contactName) : selectedVal;
+                    const cComp = oppObj ? (oppObj.company || oppObj.companyName || "") : "";
+                    setReferralForm({
+                      ...referralForm,
+                      referrerId: oppObj?.id || "",
+                      referrerName: cName || "",
+                      referrerCompany: cComp
+                    });
+                  }}
+                  options={[
+                    { value: "", label: "Select referrer" },
+                    ...wonOpportunities.map((opp: any) => {
+                      const cName = opp.customerName || opp.name || opp.contactName || "Unnamed Client";
+                      const comp = opp.company || opp.companyName;
+                      return {
+                        value: cName,
+                        label: `${cName}${comp ? ` (${comp})` : ""}`
+                      };
+                    })
+                  ]}
+                  placeholder="Select referrer"
+                  variant="card"
+                  size="md"
+                  className="w-full"
+                />
+              </div>
+              <div>
+                <label className="block text-slate-400 font-semibold mb-1">Referred Person Name</label>
+                <input
+                  type="text" required
+                  className="w-full border border-border-crm bg-bg-main rounded-xl px-3 py-2 text-txt-primary focus:outline-none bg-white dark:bg-slate-600"
+                value={referralForm.referredLeadName || ""}
+                  onChange={e => setReferralForm({ ...referralForm, referredLeadName: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="block text-slate-400 font-semibold mb-1">Referred Company</label>
+                <input
+                  type="text" required
+                  className="w-full border border-border-crm bg-bg-main rounded-xl px-3 py-2 text-txt-primary focus:outline-none bg-white dark:bg-slate-800"
+                value={referralForm.referredCompany || ""}
+                  onChange={e => setReferralForm({ ...referralForm, referredCompany: e.target.value })}
+                />
+              </div>
+
+              <div>
+  <label className="block text-slate-400 font-semibold mb-1">
+    Referred Email
+  </label>
+
+  <input
+    type="email"
+    className="w-full border border-border-crm rounded-xl px-3 py-2"
+
+   value={referralForm.referredEmail || ""}
+
+    onChange={e =>
+      setReferralForm({
+        ...referralForm,
+        referredEmail: e.target.value
+      })
+    }
+  />
+</div>
+
+<div>
+  <label className="block text-slate-400 font-semibold mb-1">
+    Referred Phone
+  </label>
+
+  <input
+    type="text"
+    className="w-full border border-border-crm rounded-xl px-3 py-2"
+
+  value={referralForm.referredPhone || ""}
+
+    onChange={e =>
+      setReferralForm({
+        ...referralForm,
+        referredPhone: e.target.value
+      })
+    }
+  />
+</div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-400 font-semibold mb-1">Reward Type</label>
+                  <CustomDropdown
+                    value={referralForm.rewardType}
+                    onChange={val => setReferralForm({ ...referralForm, rewardType: val })}
+                    options={[
+                      { value: "Credits", label: "Credits" },
+                      { value: "Incentives", label: "Cash Incentive" },
+                      { value: "Discount", label: "Future Discount" }
+                    ]}
+                    variant="card"
+                    size="md"
+                    className="w-full"
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-400 font-semibold mb-1">Reward Value</label>
+                  <input
+                    type="text" required
+                    className="w-full border border-border-crm bg-bg-main rounded-xl px-3 py-2 text-txt-primary focus:outline-none bg-white dark:bg-slate-800"
+                   value={referralForm.rewardValue || ""}
+                    onChange={e => setReferralForm({ ...referralForm, rewardValue: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-2 pt-4">
+                <button
+                  type="button" onClick={() => setShowReferralModal(false)}
+                  className="flex-1 border border-border-crm hover:bg-slate-50 rounded-xl py-2 font-semibold text-txt-primary cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitLoading}
+                  className="flex-1 bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl py-2 font-semibold shadow cursor-pointer flex items-center justify-center gap-2"
+                >
+                  {submitLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+                  {submitLoading ? 'Submitting...' : 'Submit'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
