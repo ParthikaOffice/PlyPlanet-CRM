@@ -62,7 +62,7 @@ function AcceptInvitationContent() {
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden text-slate-100 p-8">
         <div className="text-center mb-6">
-          <h1 className="text-3xl font-extrabold text-blue-500">CRM 360</h1>
+          <h1 className="text-3xl font-extrabold text-blue-500">PlyPlanet CRM</h1>
           <p className="text-slate-400 text-sm mt-1">Activate Your Sales Account</p>
         </div>
 

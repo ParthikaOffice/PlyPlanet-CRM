@@ -4,8 +4,11 @@ import ClientLayout from "@/components/crm/ClientLayout";
 import AIAssistant from "@/components/ai/AIAssistant"; 
 
 export const metadata: Metadata = {
-  title: "CRM 360",
-  description: "IT 360 CRM",
+  title: "PlyPlanet CRM",
+  description: "PlyPlanet CRM",
+  icons: {
+    icon: "/plyplanet-logo.jpg",
+  },
 };
 
 export default function RootLayout({

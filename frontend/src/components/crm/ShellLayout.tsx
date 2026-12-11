@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter, useParams } from "next/navigation";
 import "@/app/globals.css";
+import plyPlanetLogo from "@/assets/plyplanet-logo.jpg";
 import {
-  Briefcase,
   ChevronDown,
   ChevronRight,
   Plus,
@@ -35,7 +36,10 @@ import {
   CheckCheck,
   Download,
   Clock,
-  Loader2
+  Loader2,
+  MapPin,
+  Phone,
+  Globe
 } from 'lucide-react';
 import { useCRM } from '@/context/CRMContext';
 import { useNotifications } from '@/hooks/useNotifications';
@@ -364,12 +368,20 @@ const tabs = [
         {/* Sidebar Header - Logo & Branding + Collapse Toggle */}
         <div className={`h-14 border-b border-border-crm flex items-center px-3 justify-between ${sidebarCollapsed ? 'justify-center' : 'px-4'}`}>
           {!sidebarCollapsed && (
-            <div className="flex items-center space-x-3 truncate">
-              <div className="bg-primary p-2 rounded-xl text-white">
-                <Briefcase className="w-5 h-5" />
+            <div className="flex items-center space-x-2.5 truncate">
+              <div
+                className="w-9 h-9 rounded-xl border border-border-crm shadow-xs flex items-center justify-center p-1 shrink-0 overflow-hidden"
+                style={{ backgroundColor: '#ffffff' }}
+              >
+                <Image
+                  src={plyPlanetLogo}
+                  alt="PlyPlanet CRM"
+                  className="w-full h-full object-contain"
+                  priority
+                />
               </div>
-              <span className="font-bold text-base tracking-tight select-none text-txt-primary truncate">
-                {crm.companyBranding.logoText}
+              <span className="font-bold text-sm tracking-tight select-none text-txt-primary truncate">
+                PlyPlanet CRM
               </span>
             </div>
           )}
@@ -1010,8 +1022,56 @@ const tabs = [
       </main>
       
       {/* Footer Branding */}
-      <footer className="bg-card border-t border-border-crm text-center py-4 text-[10px] text-txt-secondary shrink-0">
-        <p>© 2026 {crm.companyBranding.name}. All rights reserved.</p>
+      <footer className="bg-card border-t border-border-crm py-4 px-4 text-xs text-txt-secondary shrink-0">
+        <div className="max-w-7xl mx-auto flex flex-col gap-3">
+          <div className="flex items-center gap-2 text-txt-primary font-bold text-[11px] uppercase tracking-wider">
+            <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+            <span>Contact &amp; Location Details</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[11px] leading-relaxed">
+            <div className="flex items-start gap-2">
+              <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-txt-primary">Address</p>
+                <p>31, Siddharth Compound, Near Betala Force Motors, Dewas Naka, Lasudia Mori</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2">
+              <Building2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-txt-primary">City / State</p>
+                <p>Indore - 453771</p>
+                <p>(Madhya Pradesh) India</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2">
+              <Phone className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-txt-primary">Mobile Number</p>
+                <a
+                  href="tel:7828903834"
+                  className="hover:text-primary transition-colors"
+                >
+                  7828903834
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-2">
+              <Globe className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-txt-primary">Website</p>
+                <a
+                  href="http://www.plyplanetindore.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline break-all"
+                >
+                  http://www.plyplanetindore.com/
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </footer>
 
       </div> {/* Closing the right content container */}
@@ -1101,12 +1161,19 @@ const tabs = [
           {/* Drawer content */}
           <div className="relative w-72 max-w-[80vw] bg-card h-full shadow-2xl border-r border-border-crm p-5 flex flex-col z-10 text-txt-primary animate-in slide-in-from-left duration-200">
             <div className="flex justify-between items-center pb-4 border-b border-border-crm mb-4">
-              <div className="flex items-center space-x-2">
-                <div className="bg-primary p-2 rounded-xl text-white">
-                  <Briefcase className="w-4 h-4" />
+              <div className="flex items-center space-x-2.5">
+                <div
+                  className="w-8 h-8 rounded-xl border border-border-crm shadow-xs flex items-center justify-center p-1 shrink-0 overflow-hidden"
+                  style={{ backgroundColor: '#ffffff' }}
+                >
+                  <Image
+                    src={plyPlanetLogo}
+                    alt="PlyPlanet CRM"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <span className="font-bold text-sm tracking-tight text-txt-primary">
-                  {crm.companyBranding.logoText}
+                  PlyPlanet CRM
                 </span>
               </div>
               <button 

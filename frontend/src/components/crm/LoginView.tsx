@@ -2,6 +2,7 @@ import Image from "next/image";
 import demo1 from "@/assets/img/demo1.png";
 import demo2 from "@/assets/img/demo2.png";
 import demo3 from "@/assets/img/demo3.png";
+import plyPlanetLogo from "@/assets/plyplanet-logo.jpg";
 
 const demoImages = [demo1, demo2, demo3];
 import React, { useState, useEffect } from 'react';
@@ -237,15 +238,23 @@ const handleResetPassword = async () => {
 
           <div className="flex items-center justify-between gap-3 mb-6 relative">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 shadow-lg shadow-indigo-600/30 flex items-center justify-center ring-1 ring-white/20">
-                <span className="text-white font-black text-2xl tracking-tight">C</span>
+              <div
+                className="rounded-2xl p-2 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center shrink-0 overflow-hidden"
+                style={{ backgroundColor: '#ffffff' }}
+              >
+                <Image
+                  src={plyPlanetLogo}
+                  alt="Ply Planet Logo"
+                  className="h-16 w-auto object-contain"
+                  priority
+                />
               </div>
               <div>
-                <h2 className="text-3xl font-black text-slate-900 dark:text-gray-300 tracking-tight">
-                  CRM 360
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-gray-200 tracking-tight leading-none">
+                  PLY PLANET
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-gray-400 font-medium">
-                  Sales Intelligence Platform
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-gray-400 font-medium mt-1">
+                  Ideas Crafted For You
                 </p>
               </div>
             </div>

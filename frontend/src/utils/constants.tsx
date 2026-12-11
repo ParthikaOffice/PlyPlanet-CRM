@@ -50,10 +50,10 @@ export const DEFAULT_REFERRAL_FORM = {
 };
 
 export const DEFAULT_COMPANY_BRANDING = {
-  name: 'Global CRM Cloud',
+  name: 'PlyPlanet',
   primaryColor: '#2563EB',
   secondaryColor: '#0F172A',
-  logoText: 'CRM 360'
+  logoText: 'PlyPlanet CRM'
 };
 
 export const OFFLINE_LEADS = [

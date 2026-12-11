@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCRM } from '@/context/CRMContext';
+import BrandLoader from '@/components/crm/BrandLoader';
 
 export default function ProtectedRoute({
   children,
@@ -20,11 +21,7 @@ export default function ProtectedRoute({
   }, [authReady, user, router]);
 
   if (!authReady) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        Loading...
-      </div>
-    );
+    return <BrandLoader message="Loading workspace..." />;
   }
 
   if (!user) return null;
