@@ -19,7 +19,7 @@ export default function ChatDrawer({ open, onClose }: Props) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      text: "👋 Hello! I am your CRM-360 AI Agent.",
+      text: "👋 Hello! I am your PlyPlanet CRM AI Agent.",
     },
   ]);
 
@@ -418,7 +418,34 @@ export default function ChatDrawer({ open, onClose }: Props) {
             "background-color 0.2s ease, border-color 0.2s ease",
         }}
       >
-        <span>CRM-360 AI Agent</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div
+            style={{
+              width: 30,
+              height: 30,
+              borderRadius: "9999px",
+              background: "#ffffff",
+              border: `1px solid ${theme.border}`,
+              padding: 3,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              overflow: "hidden",
+              flexShrink: 0,
+            }}
+          >
+            <img
+              src="/plyplanet-logo.jpg"
+              alt="PlyPlanet CRM AI Agent"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+              }}
+            />
+          </div>
+          <span>PlyPlanet CRM AI Agent</span>
+        </div>
 
         <button
           onClick={onClose}
@@ -535,7 +562,7 @@ export default function ChatDrawer({ open, onClose }: Props) {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask CRM AI..."
+          placeholder="Ask PlyPlanet CRM AI..."
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               handleSend();

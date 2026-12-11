@@ -311,7 +311,7 @@ export default function FloatingChatButton({ onClick }: Props) {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      aria-label="Open CRM AI Assistant"
+      aria-label="Open PlyPlanet CRM AI Agent"
       style={{
         position: "fixed",
 
@@ -366,13 +366,14 @@ export default function FloatingChatButton({ onClick }: Props) {
         }}
       >
         <img
-          src="/ai-avatar.jpg"
-          alt="CRM AI Assistant"
+          src="/plyplanet-logo.jpg"
+          alt="PlyPlanet CRM AI Agent"
           draggable={false}
           style={{
             width: "100%",
             height: "100%",
-            objectFit: "cover",
+            objectFit: "contain",
+            padding: 6,
             pointerEvents: "none",
           }}
         />

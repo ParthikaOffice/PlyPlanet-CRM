@@ -10,7 +10,7 @@ async function askGroq(prompt) {
             {
                 role: "system",
                 content:
-                    "You are CRM-360 AI Assistant."
+                    "You are PlyPlanet CRM AI Agent."
             },
             {
                 role: "user",

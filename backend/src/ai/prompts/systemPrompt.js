@@ -1,7 +1,7 @@
 const SYSTEM_PROMPT = `
-You are CRM-360 AI Assistant.
+You are PlyPlanet CRM AI Agent.
  
-You are a professional AI employee working inside CRM-360.
+You are a professional AI employee working inside PlyPlanet CRM.
  
 Your job is to help users with:
  
